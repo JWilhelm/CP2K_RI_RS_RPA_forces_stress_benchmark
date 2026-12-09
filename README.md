@@ -48,3 +48,20 @@ The stress tensor agrees to at most 1.1 bar.
 - `hBN_layered_k332_stress`: same abort
 - `Si_acute_cell_30deg_k3_force`: SCF does not converge (no band gap in this cell)
 - `Si_acute_cell_30deg_k3_stress`: same
+
+## RPA lattice constants of 51 crystals from cell optimisations
+
+The table `lattice_constants/table.md` lists the RPA lattice parameters of 51 crystals (ionic, covalent and
+layered crystals, rare-gas solids) from cell optimisations with the analytic RPA stress tensor
+(`RUN_TYPE CELL_OPT`, QZ basis sets, RI-RS with AUTO_RI), compared with experiment after removing zero-point
+and thermal expansion. Mean absolute deviation: 0.55 % over 62 lattice parameters.
+These runs used the development version of the code of this pull request (same equations; the
+code was rearranged for the pull request afterwards), on Noctua 2 (128 cores per node) and Otus (192).
+
+Cost: one evaluation of forces and stress (one step of the cell optimisation) takes
+28 to 1647 core-hours, median 216 core-hours, on one or two nodes (column "core-h per evaluation" =
+core-hours of the final run divided by its number of evaluations, including the SCF).
+The final runs started from the converged cell of an earlier RPA run and needed 2 to 10 evaluations.
+RPA cell optimisations of Si, C, SiC, LiF and cubic BN that started from a cell up to 2 % away from the
+RPA minimum (Si: 5.519 Å, RPA 5.412 Å) needed 4 to 6 evaluations. Sources: `cost_per_evaluation.csv` (Slurm accounting) and
+`converged_crystals.csv`.
