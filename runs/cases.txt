@@ -1,0 +1,15 @@
+Si_k3
+Si_k4_even
+Si_k3_dlP_analytic
+Si_k3_dlP_quadrature
+C_diamond_k3
+SiC_k3
+BN_cubic_k3
+AlP_k3
+MgO_k3
+LiF_k3
+hBN_layered_k332
+hBN_layered_k333
+H3_open_shell_k3
+Si_acute_cell_30deg_k3
+Si_skewed_cell_35deg_k3
